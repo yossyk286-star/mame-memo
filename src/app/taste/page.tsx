@@ -281,6 +281,7 @@ export default function TastePage() {
             <HubRow href="/wishlist" icon="star" label="気になる豆" value={tr("{0}件", wishCount)} />
             <HubRow href="/bags" icon="bag" label="家の豆" value={tr("{0}袋", bagCount)} />
             <HubRow href="/prefs" icon="pen" label="わたしの好み" note={tr("自分で登録")} />
+            <HubRow href="/wheel" icon="wheel" label="フレーバーホイール" note={tr("味の言葉を覚える")} />
           </nav>
         ),
       },
@@ -357,6 +358,13 @@ export default function TastePage() {
 }
 
 const ICONS: Record<string, ReactNode> = {
+  wheel: (
+    <>
+      <circle cx="10" cy="10" r="7" />
+      <circle cx="10" cy="10" r="2.6" />
+      <path d="M10 3v4.4M10 12.6V17M3 10h4.4M12.6 10H17M5 5l3.2 3.2M11.8 11.8 15 15M15 5l-3.2 3.2M8.2 11.8 5 15" />
+    </>
+  ),
   stamp: (
     <>
       <circle cx="10" cy="10" r="6.5" />

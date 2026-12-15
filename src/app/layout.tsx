@@ -99,6 +99,8 @@ export default function RootLayout({
       </head>
       <body>
         <LaunchScreen />
+        {/* 改良版（プレビュー）だけに出す目印。本番では出ない */}
+        {process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" && <div className="preview-badge">改良版</div>}
         <LangGate>
           <div className="app">{children}</div>
           <TabBar />

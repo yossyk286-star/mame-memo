@@ -22,6 +22,7 @@ import { askConfirm } from "@/components/ConfirmSheet";
 import { reducedMotion, useFeatures } from "@/lib/features";
 import { photoDate } from "@/lib/exif";
 import { geoAllowed, here, nearbyShops, type LatLng } from "@/lib/geo";
+import FlavorWheelSheet from "@/components/FlavorWheelSheet";
 import { cleanTag, DATE_CHIPS, flavorChoices, priceChoices, tagsUsed, VOLUMES } from "@/lib/quickPick";
 import SpecScan from "./SpecScan";
 
@@ -281,6 +282,7 @@ export default function RecordForm({
   const [draft, setDraft] = useState<RecordDraft>(() => (initial ? { ...initial, photos: photosOf(initial), photo: null } : { ...emptyDraft(), ...prefill }));
   const [sheet, setSheet] = useState<GlossaryCategory | null>(null);
   const [newFlavor, setNewFlavor] = useState("");
+  const [wheelOpen, setWheelOpen] = useState(false);
   const [shopNames, setShopNames] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -606,6 +608,11 @@ export default function RecordForm({
               {tr("追加")}
             </button>
           </div>
+          <button type="button" className="wheel-open" onClick={() => setWheelOpen(true)}>
+            <span className="wheel-open-dot" aria-hidden="true" />
+            {tr("フレーバーホイールから選ぶ")}
+          </button>
+          {wheelOpen && <FlavorWheelSheet value={draft.flavors} onChange={(v) => set("flavors", v)} onClose={() => setWheelOpen(false)} />}
         </fieldset>
       )}
 
