@@ -23,6 +23,7 @@ import { reducedMotion, useFeatures } from "@/lib/features";
 import { photoDate } from "@/lib/exif";
 import { geoAllowed, here, nearbyShops, type LatLng } from "@/lib/geo";
 import FlavorWheelSheet from "@/components/FlavorWheelSheet";
+import FlavorWords from "@/components/FlavorWords";
 import { cleanTag, DATE_CHIPS, flavorChoices, priceChoices, tagsUsed, VOLUMES } from "@/lib/quickPick";
 import SpecScan from "./SpecScan";
 
@@ -612,6 +613,13 @@ export default function RecordForm({
             <span className="wheel-open-dot" aria-hidden="true" />
             {tr("フレーバーホイールから選ぶ")}
           </button>
+          <FlavorWords
+            value={draft.flavors}
+            onChange={(v) => set("flavors", v)}
+            onLevels={(l) => update((d) => ({ ...d, ...(l as Partial<RecordDraft>) }))}
+            bean={[draft.origin, draft.farm, draft.roast, draft.process].filter(Boolean).join(" ")}
+            seed={draft.memo}
+          />
           {wheelOpen && <FlavorWheelSheet value={draft.flavors} onChange={(v) => set("flavors", v)} onClose={() => setWheelOpen(false)} />}
         </fieldset>
       )}

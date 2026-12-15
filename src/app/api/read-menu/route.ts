@@ -4,6 +4,7 @@ import { timingSafeEqual } from "node:crypto";
 import { BEAN_REFERENCE } from "@/lib/knownBeans";
 import { CHOOSING_TIPS, TERMS } from "@/lib/glossary";
 import { nameKey } from "@/lib/savedLookups";
+import { WHEEL } from "@/lib/flavorWheel";
 import {
   FoodMenuSchema,
   FoodPairingSchema,
@@ -11,6 +12,7 @@ import {
   MenuScanResultSchema,
   PairingResultSchema,
   DishIdeasSchema,
+  FlavorWordsSchema,
   TermLookupSchema,
   SpecResultSchema,
 } from "@/lib/schemas";
@@ -384,6 +386,33 @@ export async function POST(req: Request) {
         .trim();
       if (!answer) return error(422, "うまく答えられませんでした。聞き方を変えてみてください");
       return Response.json({ answer });
+    } catch (e) {
+      return apiError(e);
+    }
+  }
+
+  // 改良版2：飲んで感じたことを自由に書いたものを、味の言葉に直す（文字だけなので安い）
+  if (typeof body?.describe === "string") {
+    const text = body.describe.trim();
+    if (!text || text.length > MAX_ASK) return error(400, "感じたことを入れてください");
+    const bean = typeof body?.bean === "string" ? body.bean.slice(0, MAX_WORD) : "";
+    try {
+      const response = await client.messages.parse({
+        model: MODEL,
+        max_tokens: 1200,
+        system: sys(
+          `あなたはコーヒーのテイスティングを教える先生です。初心者が飲んで感じたことを自由な言葉で書くので、それをコーヒーの味の言葉に直してください。
+言葉は、できるだけ次の一覧（フレーバーホイール）から選んでください。一覧にぴったりのものが無いときだけ、短い別の言葉を使ってかまいません。
+書かれていない味を足しすぎないでください。初心者の言い方（「すっぱい」「ジュースみたい」「後味が残る」など）を大切に受け止めてください。
+
+${WHEEL.map((g) => `- ${g.name}: ${g.notes.map((n) => n.name).join("、")}`).join("\n")}`,
+        ),
+        output_config: { effort: "low", format: zodOutputFormat(FlavorWordsSchema) },
+        messages: [{ role: "user", content: `${bean ? `飲んだ豆：${bean}\n` : ""}感じたこと：${text}` }],
+      });
+      const out = response.parsed_output;
+      if (!out?.words?.length) return error(422, "うまく言葉にできませんでした。書き方を変えてみてください");
+      return Response.json(out);
     } catch (e) {
       return apiError(e);
     }

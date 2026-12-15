@@ -159,3 +159,22 @@ export const SpecResultSchema = z.object({
     )
     .describe("袋やラベルに書いてある項目だけ。書いていない項目は入れない。コーヒーの袋やラベルでなければ空配列。多くても10項目"),
 });
+
+/** 改良版2：飲んで感じたことを、味の言葉に直した答え */
+export const FlavorWordsSchema = z.object({
+  words: z
+    .array(
+      z.object({
+        word: z.string().describe("味の言葉。できるだけ指定の言葉の一覧から選ぶ（例：ベリー、紅茶、キャラメル）。10字まで"),
+        why: z.string().describe("利用者のどの言い方からこの言葉にしたか。やさしい日本語で1文、40字くらいまで"),
+      }),
+    )
+    .describe("近い味の言葉。近い順に2〜5個"),
+  acidity: TasteLevel.nullable().describe("酸味の強さ。書かれた内容から読み取れなければ null"),
+  bitterness: TasteLevel.nullable().describe("苦味の強さ。読み取れなければ null"),
+  sweetness: TasteLevel.nullable().describe("甘さ。読み取れなければ null"),
+  body: TasteLevel.nullable().describe("コク（口当たりの重さ）。読み取れなければ null"),
+  tip: z.string().describe("次に味わうときに意識すると言葉にしやすくなるコツを1文。60字くらいまで"),
+});
+
+export type FlavorWords = z.infer<typeof FlavorWordsSchema>;
