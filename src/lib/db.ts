@@ -4,6 +4,7 @@ import type { ScannedBean } from "./menuScan";
 import { loadMyTerms, saveMyTerms, type MyTerm } from "./myTerms";
 import { exportSaved, importSaved } from "./savedLookups";
 import { loadPrefs, savePrefs } from "./prefs";
+import { loadRank, mergeRank } from "./rank";
 import type { Bag, TastingRecord } from "./types";
 
 /** メニューで見て「次に試したい」と印を付けた豆。shop：☆を付けたときの今日のお店（お店ごとにまとめて出す） */
@@ -185,6 +186,7 @@ export async function exportJSON(): Promise<string> {
     wishes: await listWishes(),
     bags: await listBags(),
     prefs: loadPrefs(),
+    rank: loadRank(),
     myTerms: loadMyTerms(),
     lookups: exportSaved(),
   });
@@ -221,6 +223,7 @@ export async function importJSON(text: string): Promise<number> {
   await tx.done;
   recordsMemo = wishesMemo = bagsMemo = null;
   if (data.prefs) savePrefs({ ...loadPrefs(), ...data.prefs });
+  mergeRank(data.rank);
   importSaved(data.lookups);
   if (Array.isArray(data.myTerms)) {
     const mine = loadMyTerms();
