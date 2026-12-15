@@ -92,7 +92,10 @@ export default function FlavorWheel({ value, onChange, counts }: { value?: strin
       </svg>
 
       <div className="wheel-notes" style={{ ["--g" as string]: group.color }}>
-        <p className="wheel-group-name">{trv(group.name)}</p>
+        <p className="wheel-group-name">
+          {trv(group.name)}
+          <span className="wheel-meet">{tr("出会いやすい豆：{0}", group.meet)}</span>
+        </p>
         {group.notes.map((n) => {
           const on = !!value?.includes(n.name);
           const times = counts?.get(n.name);

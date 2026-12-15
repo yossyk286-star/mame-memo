@@ -8620,3 +8620,19 @@ button.wheel-note {
 .check-miss {
   opacity: 0.6;
 }
+.wheel-insight {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.wheel-insight p {
+  margin: 0;
+  font-size: 14px;
+}
+.wheel-meet {
+  display: block;
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--muted);
+}

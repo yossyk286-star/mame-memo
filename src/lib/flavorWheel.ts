@@ -3,11 +3,12 @@
  * 記録には今までどおりただの文字（"ベリー" など）で入るので、記録の形は変わらない
  */
 export type WheelNote = { name: string; hint: string };
-export type WheelGroup = { name: string; color: string; notes: WheelNote[] };
+export type WheelGroup = { name: string; color: string; notes: WheelNote[]; /** この仲間の味に出会いやすい豆 */ meet: string };
 
 export const WHEEL: WheelGroup[] = [
   {
     name: "ベリー",
+    meet: "エチオピアのナチュラル",
     color: "#c2185b",
     notes: [
       { name: "ベリー", hint: "いちご・ブルーベリーのような甘酸っぱさ。エチオピアのナチュラルに多い" },
@@ -18,6 +19,7 @@ export const WHEEL: WheelGroup[] = [
   },
   {
     name: "柑橘",
+    meet: "ケニアやエチオピアのウォッシュト",
     color: "#e0a100",
     notes: [
       { name: "柑橘", hint: "みかん系の明るい酸味。ウォッシュトの浅煎りに多い" },
@@ -28,6 +30,7 @@ export const WHEEL: WheelGroup[] = [
   },
   {
     name: "果実",
+    meet: "中米のハニーやゲイシャ",
     color: "#e8732e",
     notes: [
       { name: "黄桃", hint: "とろっとした甘い果実感。ゲイシャや中米に" },
@@ -38,6 +41,7 @@ export const WHEEL: WheelGroup[] = [
   },
   {
     name: "花・お茶",
+    meet: "ゲイシャやエチオピアの浅煎り",
     color: "#9b6fd0",
     notes: [
       { name: "フローラル", hint: "花の香り全般。浅煎りのエチオピアやゲイシャに" },
@@ -48,6 +52,7 @@ export const WHEEL: WheelGroup[] = [
   },
   {
     name: "甘い",
+    meet: "コロンビアやブラジルの中煎り",
     color: "#c98a3a",
     notes: [
       { name: "はちみつ", hint: "やさしい甘さ。ハニープロセスや中米に" },
@@ -58,6 +63,7 @@ export const WHEEL: WheelGroup[] = [
   },
   {
     name: "ナッツ・ココア",
+    meet: "ブラジルやグアテマラの中深煎り",
     color: "#8a5a3c",
     notes: [
       { name: "ナッツ", hint: "香ばしさ。ブラジルや中煎りの定番" },
@@ -68,6 +74,7 @@ export const WHEEL: WheelGroup[] = [
   },
   {
     name: "スパイス",
+    meet: "マンデリンやグアテマラ",
     color: "#b4532a",
     notes: [
       { name: "スパイス", hint: "ぴりっとした香り全般。インドネシアや深煎りに" },
@@ -78,6 +85,7 @@ export const WHEEL: WheelGroup[] = [
   },
   {
     name: "ロースト",
+    meet: "深煎りのマンデリンやブレンド",
     color: "#4f3d36",
     notes: [
       { name: "スモーキー", hint: "けむりの香り。深煎りの特徴" },
@@ -88,6 +96,7 @@ export const WHEEL: WheelGroup[] = [
   },
   {
     name: "発酵・お酒",
+    meet: "アナエロビックやナチュラル",
     color: "#7b2d43",
     notes: [
       { name: "ワイニー", hint: "ワインのような香りと酸味。ナチュラルに多い" },
