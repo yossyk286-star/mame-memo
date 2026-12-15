@@ -913,12 +913,7 @@ export default function RecordForm({
         )}
 
         <div className="save-bar">
-          <button
-            type="submit"
-            className={`btn-primary save-btn${done ? " is-done" : saving ? " is-pouring" : ""}`}
-            disabled={saving}
-            aria-live="polite"
-          >
+          <button type="submit" className={`btn-primary save-btn${done ? " is-done" : saving ? " is-pouring" : ""}`} disabled={saving} aria-live="polite">
             <span className="save-label">{done ? `✓ ${tr("保存しました")}` : saving ? tr("保存中…") : tr("保存する")}</span>
           </button>
         </div>
