@@ -38,8 +38,23 @@ export default function RankPage() {
   const [ins, setIns] = useState<Insert | null>(null);
 
   useEffect(() => {
-    listRecords().then(setRecords, () => setRecords([]));
-    setOrder(loadRank());
+    const saved = loadRank();
+    setOrder(saved);
+    listRecords().then(
+      (rs) => {
+        setRecords(rs);
+        // 記録の画面の「比べてランキングに入れる」から来たときは、その杯から比べはじめる
+        const add = new URLSearchParams(location.search).get("add");
+        const ranked = saved.filter((id) => rs.some((r) => r.id === id));
+        if (add && rs.some((r) => r.id === add) && !saved.includes(add)) {
+          if (ranked.length === 0) {
+            setOrder([add]);
+            saveRank([add]);
+          } else setIns({ id: add, lo: 0, hi: ranked.length });
+        }
+      },
+      () => setRecords([]),
+    );
   }, []);
 
   const byId = useMemo(() => new Map((records ?? []).map((r) => [r.id, r])), [records]);

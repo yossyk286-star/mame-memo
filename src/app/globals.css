@@ -8744,3 +8744,14 @@ button.wheel-note {
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 4px 0;
+}

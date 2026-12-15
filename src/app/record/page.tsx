@@ -1,6 +1,7 @@
 "use client";
 
 import AnswerCheck from "@/components/AnswerCheck";
+import RankBadge from "@/components/RankBadge";
 import BackChevron from "@/components/BackChevron";
 import { toast } from "@/lib/toast";
 import Link from "next/link";
@@ -313,6 +314,7 @@ function DetailBody() {
                 </a>
               )}
             </div>
+            <RankBadge id={r.id} />
             {/* ♥ また飲みたい（42） */}
             {features.favorites && (
               <button type="button" className="again-btn" aria-pressed={!!r.again} onClick={toggleAgain}>
