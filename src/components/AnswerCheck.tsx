@@ -23,7 +23,8 @@ export function notesIn(text: string) {
       rest = rest.split(n).join("　");
     }
   }
-  return found;
+  // 説明に出てくる順に
+  return found.sort((a, b) => text.indexOf(a) - text.indexOf(b));
 }
 
 /**

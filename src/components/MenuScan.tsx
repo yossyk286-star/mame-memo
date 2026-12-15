@@ -32,6 +32,7 @@ import Hint from "./Hint";
 import MenuPicks, { scoreWord } from "./MenuPicks";
 import MoodPicker from "./MoodPicker";
 import TasteBars from "./TasteBars";
+import FlavorDots from "./FlavorDots";
 import Steps from "./Steps";
 import { getLang, tr, trJoin, trv } from "@/lib/i18n";
 import { askConfirm } from "@/components/ConfirmSheet";
@@ -1120,6 +1121,7 @@ export default function MenuScan({
                     ))}
                   </div>
                   {b.taste && <TasteBars taste={b.taste} />}
+                  {b.menuNote && <FlavorDots text={b.menuNote} />}
                   {b.menuNote && <p className="muted">{tr("メニューの説明：{0}", b.menuNote)}</p>}
                   <p className={styles.text}>{trv(b.explanation)}</p>
                   <p className={styles.text}>
