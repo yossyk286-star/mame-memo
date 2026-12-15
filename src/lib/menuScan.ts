@@ -17,7 +17,9 @@ export function farmOf(b: Pick<ScannedBean, "name" | "origin" | "farm">) {
 }
 
 /** 読み取った豆を記録フォームの値に変換する */
-export function beanToDraft(b: ScannedBean): Pick<RecordDraft, "origin" | "farm" | "roast" | "process" | "method" | "menuNote" | "sweets" | "reading"> {
+export function beanToDraft(
+  b: ScannedBean,
+): Pick<RecordDraft, "origin" | "farm" | "roast" | "process" | "method" | "menuNote" | "sweets" | "reading" | "predicted"> {
   return {
     origin: b.origin || b.name,
     farm: farmOf(b),
@@ -28,5 +30,7 @@ export function beanToDraft(b: ScannedBean): Pick<RecordDraft, "origin" | "farm"
     sweets: b.sweets ?? "",
     // 前の版で調べた結果には読みがない
     reading: b.reading || undefined,
+    // 味の予想（飲んだあとの答え合わせ用）。前の版で調べた結果にはない
+    predicted: b.taste ?? undefined,
   };
 }

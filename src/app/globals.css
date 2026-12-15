@@ -8542,3 +8542,81 @@ button.wheel-note {
   border-radius: 12px;
   background: var(--fill);
 }
+
+/* --- 答え合わせ（改良版 3） --- */
+.check-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.check-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.check-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.check-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.check-pred {
+  border: 2px dashed var(--muted);
+}
+.check-mine {
+  background: var(--accent);
+}
+.check-row {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.check-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+.check-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 4px 0;
+}
+.check-track i {
+  height: 22px;
+  border-radius: 8px;
+  background: var(--fill);
+  position: relative;
+}
+.check-track i.is-pred {
+  outline: 2px dashed var(--muted);
+  outline-offset: -2px;
+}
+.check-track i.is-mine {
+  background: var(--accent);
+}
+.check-summary {
+  margin: 0;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fill);
+}
+.check-words {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.check-hit {
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  font-weight: 700;
+}
+.check-miss {
+  opacity: 0.6;
+}

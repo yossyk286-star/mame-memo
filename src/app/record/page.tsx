@@ -1,5 +1,6 @@
 "use client";
 
+import AnswerCheck from "@/components/AnswerCheck";
 import BackChevron from "@/components/BackChevron";
 import { toast } from "@/lib/toast";
 import Link from "next/link";
@@ -367,6 +368,8 @@ function DetailBody() {
               </div>
             </>
           )}
+
+          <AnswerCheck r={r} />
 
           <DetailSection title={tr("淹れ方・飲み方")} en="BREWING" rows={brewRows} />
           <DetailSection title={tr("豆のこと")} en="ABOUT" rows={beanRows} />

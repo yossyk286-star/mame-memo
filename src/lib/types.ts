@@ -75,6 +75,8 @@ export interface TastingRecord {
   reading?: string;
   /** 袋の裏から読んだスペック（焙煎日・標高など） */
   specs?: Spec[];
+  /** メニューの読み取りで AI が予想した味（改良版3：飲んだあとの答え合わせに使う）。読み取りから記録したときだけ */
+  predicted?: { acidity: number; bitterness: number; sweetness: number; body: number };
   /** ♥ また飲みたい。後から増やした項目なので古い記録にはない */
   again?: boolean;
   /** 飲んだ場所（位置を使ってよいときだけ）。近くの前に行ったお店を出すのに使う */
