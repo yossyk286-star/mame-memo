@@ -8945,3 +8945,91 @@ button.wheel-note {
   border-radius: 4px;
   border: 1px solid var(--line);
 }
+
+/* --- モダン仕上げ（2026-12-16 よしさんの参考サイトのコツ） ---
+ * 主役1色＋ほぼ灰色。グラデーションをやめる。影をやめて細い線と広い余白。
+ * 地はニュートラルなオフホワイト、文字は墨色。見出しは太すぎず大きく、字間を少し詰める。
+ * 動きは0.2秒くらい。弾むのは主役の「調べる」ボタンだけ */
+:root {
+  --bg: #f7f7f8;
+  --text: #1d1d22;
+  --ink: #1d1d22;
+  --muted: #6c6c75;
+  --shadow: 0 0 0 1px rgba(20, 20, 30, 0.07);
+  --shadow-lift: 0 0 0 1px rgba(20, 20, 30, 0.08), 0 8px 24px rgba(20, 20, 30, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0e11;
+    --text: #ececf0;
+    --ink: #ececf0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0e11;
+  --text: #ececf0;
+  --ink: #ececf0;
+}
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+.content {
+  gap: 16px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.page-header h1 {
+  font-weight: 700;
+  font-size: clamp(26px, 7vw, 32px);
+  letter-spacing: -0.03em;
+}
+.section-title {
+  font-weight: 650;
+}
+/* グラデーションをやめて、平らな1色に */
+.tab-scan-btn {
+  background: var(--accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.year-card,
+.recap {
+  background: var(--accent);
+}
+.year-band {
+  background: var(--accent-soft);
+}
+.hub-list .hub-row:nth-child(1) {
+  background: var(--surface);
+}
+.detail-tint {
+  background: var(--bg);
+}
+.launch {
+  --ln-bg: #f7f7f8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .launch {
+    --ln-bg: #0e0e11;
+  }
+}
+:root[data-theme="dark"] .launch {
+  --ln-bg: #0e0e11;
+}
+/* 動きは短く。弾ませるのは主役の調べるボタンだけ */
+.btn-primary,
+.btn-secondary,
+.fab,
+.hub-item,
+.tabbar-pill .tab,
+.mode-switch button,
+.map-link,
+.card:is(a):not(.record-row),
+.record-row > * {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
