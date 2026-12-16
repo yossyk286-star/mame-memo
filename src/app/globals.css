@@ -4674,7 +4674,7 @@ html[data-text="large"] body {
 
 /* 好み画面の「友だちと好みくらべ」は横いっぱいの1枚 */
 .hub-match {
-  grid-column: 1 / -1;
+  grid-column: auto;
 }
 
 /* --- 称号・しるしのメダル（金属に彫り込んだ絵。派手にしない） --- */
@@ -9295,4 +9295,29 @@ input[type="range"]::-moz-range-thumb {
 }
 .train-num.done svg {
   animation: check-draw 0.2s ease-out both;
+}
+
+/* --- 押せる所は 44px 以上（使いやすさの見直し） --- */
+:root :is(.chip, .mode-switch button, .mode-switch a, .view-switch button, .show-modes button, .btn-secondary, .btn-primary, .again-btn, .guide-open, .text-btn, input.input) {
+  min-height: 44px;
+}
+:root :is(.view-switch button, .row-more, .text-btn) {
+  min-width: 44px;
+}
+.back {
+  min-width: 44px;
+  min-height: 44px;
+}
+/* 小さな文字のリンクや札は、見た目は変えずに押せる範囲を 44px まで広げる */
+:is(a.tag, .rank-badge, .maker-link) {
+  position: relative;
+}
+:is(a.tag, .rank-badge, .maker-link)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }

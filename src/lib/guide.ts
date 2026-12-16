@@ -9,8 +9,8 @@ export const t = (x: Text) => (getLang() === "en" ? x.en : x.ja);
 export const WELCOME = {
   title: { ja: "まめメモへようこそ", en: "Welcome to Mame Memo" },
   body: {
-    ja: "飲んだコーヒーを記録して、だんだん詳しくなるアプリです。記録はこの端末の中だけに保存されます。どこを押すとどうなるか、画面で案内しますね。",
-    en: "Record the coffee you drink and learn as you go. Your records stay on this device. Let me show you around the screen.",
+    ja: "メニューを撮ると、どんなコーヒーかすぐわかります。飲んだら記録して、少しずつ詳しくなれます。記録はこの端末の中だけに残ります。",
+    en: "Snap a menu to see what each coffee is like. Record what you drink and learn as you go. Your records stay on this device.",
   },
 };
 

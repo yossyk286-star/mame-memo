@@ -70,7 +70,7 @@ const ROAST_LOOK: Record<Roast, { color: string; mark: string; en: string }> = {
 };
 
 export function roastColor(roast: Roast | null) {
-  return ROAST_LOOK[roast ?? "不明"].color;
+  return (ROAST_LOOK[roast ?? "不明"] ?? ROAST_LOOK["不明"]).color;
 }
 
 /** 「2026-10-25」→「10/25」。今年以外は年も出す */
@@ -104,7 +104,7 @@ function Thumb({ record: r }: { record: TastingRecord }) {
   }
   return (
     <span className="thumb thumb-mark" style={{ "--kc": roastColor(r.roast) } as React.CSSProperties} aria-hidden="true">
-      {ROAST_LOOK[r.roast ?? "不明"][getLang() === "en" ? "en" : "mark"]}
+      {(ROAST_LOOK[r.roast ?? "不明"] ?? ROAST_LOOK["不明"])[getLang() === "en" ? "en" : "mark"]}
     </span>
   );
 }

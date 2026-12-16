@@ -56,16 +56,6 @@ export default function ScanPage() {
       </header>
 
       <ScanTabs current="drink" />
-      {/* 今日まだ何も調べていないあいだだけ、季節の豆をすすめる */}
-      {beans && counts.beans === 0 && (
-        <SeasonCard
-          onPick={(name) => {
-            setQ(name);
-            setAuto(true);
-            setShop((n) => n + 1);
-          }}
-        />
-      )}
       <ShopBar
         drinks={counts.beans}
         dishes={counts.dishes}
@@ -76,13 +66,25 @@ export default function ScanPage() {
         }}
       />
 
+      {beans && <MenuScan key={shop} initialQuery={q} autoSearch={auto} initialBeans={beans} onPick={(b) => router.push(`/new?bean=${encodeURIComponent(b.name)}`)} />}
+
       <Hint id="scan-page" className="lead scan-hint">
         {tr("撮った結果は今日のあいだ残るので、あとから「記録する」でも同じ豆から選べます。 次に試したい豆は「☆」で")}
         <Link href="/wishlist">{tr("気になる豆")}</Link>
         {tr("に残せます。")}
       </Hint>
 
-      {beans && <MenuScan key={shop} initialQuery={q} autoSearch={auto} initialBeans={beans} onPick={(b) => router.push(`/new?bean=${encodeURIComponent(b.name)}`)} />}
+      {/* 今日まだ何も調べていないあいだだけ、季節の豆をすすめる */}
+      {beans && counts.beans === 0 && (
+        <SeasonCard
+          onPick={(name) => {
+            setQ(name);
+            setAuto(true);
+            setShop((n) => n + 1);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
+      )}
 
       {/* 今日まだ何も調べていないときだけ、前に調べたものを下に出す */}
       {beans && counts.beans === 0 && (

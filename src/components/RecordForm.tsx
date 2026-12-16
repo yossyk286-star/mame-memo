@@ -318,7 +318,7 @@ export default function RecordForm({
   // 編集はふだん全部の項目を見たいので「くわしく」から。新規は前に選んだほう
   const [mode, setModeState] = useState<FormMode>("くわしく");
   useEffect(() => {
-    if (!initial) setModeState(loadMode() ?? "くわしく");
+    if (!initial) setModeState(loadMode() ?? "かんたん");
   }, [initial]);
   function setMode(m: FormMode) {
     setModeState(m);
