@@ -3,6 +3,7 @@
 import SearchField from "@/components/SearchField";
 import { useEffect, useState } from "react";
 import DailyQuiz from "@/components/DailyQuiz";
+import DrinkCup from "@/components/DrinkCup";
 import { CATEGORIES, CHOOSING_TIPS, TERMS, type GlossaryCategory } from "@/lib/glossary";
 import { DRINKS } from "@/lib/knownBeans";
 import type { TermLookup } from "@/lib/menuScan";
@@ -251,10 +252,12 @@ export default function GlossaryPage() {
             <div className="list-group">
               {drinks.map((d) => (
                 <details key={`drink-${d.name}`} className="term-row" open={few}>
-                  <summary>
+                  <summary className="drink-summary">
+                    <DrinkCup name={d.name} size={30} />
                     <strong>{trv(d.name)}</strong>
                   </summary>
                   <div className="fold-body">
+                    <DrinkCup name={d.name} size={72} legend />
                     <p className="term-desc">{trv(d.description)}</p>
                     <p className="muted" style={{ fontSize: 13, margin: 0 }}>
                       {tr("作り方：{0}", trv(d.recipe))}
