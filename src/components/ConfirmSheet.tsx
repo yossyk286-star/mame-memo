@@ -43,10 +43,13 @@ export default function ConfirmHost() {
   const [p, setP] = useState<Pending | null>(null);
   const [closing, setClosing] = useState(false);
   const cancelRef = useRef<HTMLButtonElement>(null);
+  // 閉じる途中に次のシート（⋯ → 削除の確認）が開いたら、古い「閉じる」で消さない
+  const gen = useRef(0);
 
   useEffect(() => {
     open = (next) => {
       markSheetOrigin();
+      gen.current++;
       setClosing(false);
       setP(next);
     };
@@ -66,10 +69,12 @@ export default function ConfirmHost() {
 
   function done(n: number) {
     if (!p || closing) return;
-    p.resolve(n);
+    const mine = gen.current;
     setClosing(true);
+    p.resolve(n);
     // 下へ引っこむ動きを見せてから消す
     setTimeout(() => {
+      if (gen.current !== mine) return;
       setP(null);
       setClosing(false);
     }, 180);

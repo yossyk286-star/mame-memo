@@ -29,7 +29,7 @@ function drankWith(term: string, records: TastingRecord[]) {
       r.method === term ||
       r.flavors.includes(term) ||
       // 1文字の言葉は名前からは探さない（関係ない名前に当たってしまう）
-      (t.length >= 2 && [r.origin, r.farm, r.menuNote].some((s) => s.toLowerCase().includes(t))),
+      (t.length >= 2 && [r.origin, r.farm, r.menuNote].some((s) => (s ?? "").toLowerCase().includes(t))),
   );
 }
 

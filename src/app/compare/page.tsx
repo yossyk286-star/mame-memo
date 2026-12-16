@@ -30,7 +30,7 @@ function Picker({ records, exclude, onPick }: { records: TastingRecord[]; exclud
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const list = records.filter(
-    (r) => r.id !== exclude && (!q || [r.origin, r.farm, r.shop, r.roast ?? "", r.process ?? ""].some((s) => s.toLowerCase().includes(q))),
+    (r) => r.id !== exclude && (!q || [r.origin, r.farm, r.shop, r.roast ?? "", r.process ?? ""].some((s) => (s ?? "").toLowerCase().includes(q))),
   );
   return (
     <>
