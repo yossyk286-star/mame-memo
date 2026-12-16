@@ -308,20 +308,9 @@ export async function cardImage(c: CardShare) {
   canvas.width = W;
   canvas.height = W;
   const ctx = canvas.getContext("2d")!;
-  const g = ctx.createLinearGradient(0, 0, W, W);
-  g.addColorStop(0, COLORS.accent);
-  g.addColorStop(1, COLORS.series[0] === COLORS.accent ? "#b0704a" : COLORS.series[0]);
+  // 改良版：グラデーションをやめて、テーマ色1色の平らな地に
   ctx.fillStyle = COLORS.accent;
   ctx.fillRect(0, 0, W, W);
-  ctx.globalAlpha = 0.5;
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, W);
-  ctx.globalAlpha = 1;
-  // うっすら光の丸を重ねて、のっぺりしないように
-  ctx.fillStyle = "rgba(255,255,255,0.07)";
-  ctx.beginPath();
-  ctx.arc(W - 120, 140, 320, 0, Math.PI * 2);
-  ctx.fill();
 
   let y = PAD + 40;
   ctx.fillStyle = "rgba(255,255,255,0.85)";

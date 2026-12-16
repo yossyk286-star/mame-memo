@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import BackLink from "@/components/BackLink";
 import { askConfirm } from "@/components/ConfirmSheet";
+import { cardImage, shareImage } from "@/lib/shareImage";
+import { toast } from "@/lib/toast";
 import EmptyState from "@/components/EmptyState";
 import { Stars, beanTitle, shortDate } from "@/components/RecordCard";
 import { listRecords } from "@/lib/db";
@@ -158,6 +160,25 @@ export default function RankPage() {
               );
             })}
           </ol>
+        )}
+        {ranked.length >= 3 && !ins && (
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ marginTop: 16 }}
+            onClick={async () => {
+              const top = ranked.slice(0, 3).map((id) => byId.get(id)!);
+              const blob = await cardImage({
+                eyebrow: tr("マイランキング"),
+                title: tr("わたしのベスト3"),
+                stats: [],
+                lines: top.map((r, i) => tr("{0}位　{1}（{2}）", i + 1, beanTitle(r), r.shop)),
+              });
+              await shareImage(blob, tr("わたしのベスト3")).catch(() => toast("共有できませんでした", { tone: "warn" }));
+            }}
+          >
+            {tr("ベスト3を画像で送る")}
+          </button>
         )}
         {ranked.length > 1 && (
           <button
