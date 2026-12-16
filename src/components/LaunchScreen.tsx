@@ -53,4 +53,5 @@ export default function LaunchScreen() {
  * - 動きが終わったら html に data-launched を付け、起動画面の要素が作り直されても二度と動かさない
  * （iPhone のホーム画面から開いたとき、ボタンを押すたびに起動画面が出ることがあったため）
  */
-export const LAUNCH_BOOT = `(function(){var r=document.documentElement;var done=function(){r.dataset.launched="1"};try{if(sessionStorage.getItem("mame-memo:launched"))done();else sessionStorage.setItem("mame-memo:launched","1")}catch(e){}document.addEventListener("animationend",function(e){if(e.animationName==="launch-out")done()});setTimeout(done,3200)})();`;
+// 改良版：起動の動きは1日1回だけ（何度も開くアプリなので、毎回は見せない）
+export const LAUNCH_BOOT = `(function(){var r=document.documentElement;var done=function(){r.dataset.launched="1"};try{var d=new Date().toDateString();if(sessionStorage.getItem("mame-memo:launched")||localStorage.getItem("mame-memo:launched-day")===d)done();else{sessionStorage.setItem("mame-memo:launched","1");localStorage.setItem("mame-memo:launched-day",d)}}catch(e){}document.addEventListener("animationend",function(e){if(e.animationName==="launch-out")done()});setTimeout(done,3200)})();`;

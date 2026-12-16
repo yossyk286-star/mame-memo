@@ -8781,12 +8781,12 @@ button.wheel-note {
 
 /* =====================================================================
  * 改良版：モダンなデザイン（2026-12）
- * ベージュ・茶色の温かい見た目をやめ、無彩色の地＋あざやかな1色＋黒いメインボタンにする。
+ * ベージュ・茶色の温かい見た目をやめ、無彩色の地＋深い青緑1色＋墨色のメインボタンにする。
  * 仕切りは影より細い線で。数字や見出しは詰めて大きく
  * ===================================================================== */
 [data-accent="modern"] {
-  --accent-l: #5046e6;
-  --accent-d: #9d97ff;
+  --accent-l: #0e7a6b;
+  --accent-d: #5ad1bd;
   --compare-l: #e0457b;
   --compare-d: #ff7aa8;
   --bg-d: #0b0b0e;
@@ -8808,9 +8808,9 @@ button.wheel-note {
   --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
   --star: #f5a300;
   /* 焙煎度はテーマ色の明るさ違い（浅いほど明るい） */
-  --k-light: #8f88ff;
-  --k-medium: #5a50e6;
-  --k-dark: #2f2794;
+  --k-light: #5fbfae;
+  --k-medium: #138a78;
+  --k-dark: #0b4f46;
   --k-unknown: #8a8a96;
 }
 @media (prefers-color-scheme: dark) {
@@ -8825,9 +8825,9 @@ button.wheel-note {
     --shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
     --ink: #f4f4f6;
     --on-ink: #0b0b0f;
-    --k-light: #c9c5ff;
-    --k-medium: #9d97ff;
-    --k-dark: #7a70f0;
+    --k-light: #a6e6da;
+    --k-medium: #5ad1bd;
+    --k-dark: #2fa592;
     --k-unknown: #9a9aa6;
   }
 }
@@ -8842,9 +8842,9 @@ button.wheel-note {
   --shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
   --ink: #f4f4f6;
   --on-ink: #0b0b0f;
-  --k-light: #c9c5ff;
-  --k-medium: #9d97ff;
-  --k-dark: #7a70f0;
+  --k-light: #a6e6da;
+  --k-medium: #5ad1bd;
+  --k-dark: #2fa592;
   --k-unknown: #9a9aa6;
 }
 
@@ -8886,24 +8886,24 @@ button.wheel-note {
 
 /* 起動画面も無彩色に */
 .launch {
-  --ln-bg: linear-gradient(160deg, #ffffff, #eceaff);
-  --ln-ink: #5046e6;
-  --ln-tint: rgba(80, 70, 230, 0.1);
-  --ln-liq: rgba(80, 70, 230, 0.35);
+  --ln-bg: linear-gradient(160deg, #ffffff, #e3f3ef);
+  --ln-ink: #0e7a6b;
+  --ln-tint: rgba(14, 122, 107, 0.1);
+  --ln-liq: rgba(14, 122, 107, 0.35);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .launch {
     --ln-bg: linear-gradient(160deg, #15151a, #0b0b0e);
-    --ln-ink: #9d97ff;
-    --ln-tint: rgba(157, 151, 255, 0.14);
-    --ln-liq: rgba(157, 151, 255, 0.4);
+    --ln-ink: #5ad1bd;
+    --ln-tint: rgba(90, 209, 189, 0.14);
+    --ln-liq: rgba(90, 209, 189, 0.4);
   }
 }
 :root[data-theme="dark"] .launch {
   --ln-bg: linear-gradient(160deg, #15151a, #0b0b0e);
-  --ln-ink: #9d97ff;
-  --ln-tint: rgba(157, 151, 255, 0.14);
-  --ln-liq: rgba(157, 151, 255, 0.4);
+  --ln-ink: #5ad1bd;
+  --ln-tint: rgba(90, 209, 189, 0.14);
+  --ln-liq: rgba(90, 209, 189, 0.4);
 }
 .year-card {
   background: linear-gradient(155deg, var(--accent-l), color-mix(in srgb, var(--accent-l) 45%, #e0457b));
@@ -9124,4 +9124,61 @@ button.wheel-note {
   border-radius: inherit;
   background: var(--accent);
   transition: width 0.3s ease;
+}
+
+/* --- 追加のコツ（2026-12-16） ---
+ * 何度も見る画面（好みの一覧・記録の画面・メニューの結果）は動きを控えめに。
+ * AI っぽい回る光の枠はやめて、静かな細い線に */
+.hub > *,
+article.reveal-item,
+.detail-tint,
+.hub-gauge > span {
+  animation: none;
+}
+.ai-glow {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.ai-glow::after {
+  content: none;
+}
+.inline-icon {
+  vertical-align: -3px;
+  margin-right: 4px;
+}
+/* ブラウザ初期のままの見た目を残さない：つまみ（range）と、キーボードで選んだときの枠 */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fill-strong);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fill-strong);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+:is(button, a, input, textarea, select, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

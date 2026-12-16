@@ -9,8 +9,8 @@ export function isNight(d = new Date()) {
 }
 
 export const ACCENTS = [
-  // 改良版：モダン（今どきのアプリのような、無彩色の地にあざやかな藍紫を1色だけ）。いちばん上＝おすすめ
-  { id: "modern", label: "モダン", reading: "もだん", light: "#5046e6", dark: "#9d97ff", bgDark: "#0b0b0e" },
+  // 改良版：モダン（無彩色の地に、深い青緑を1色だけ。AI っぽく見える紫は避ける）。いちばん上＝おすすめ
+  { id: "modern", label: "モダン", reading: "もだん", light: "#0e7a6b", dark: "#5ad1bd", bgDark: "#0e0e11" },
   { id: "coffee", label: "焦茶", reading: "こげちゃ", light: "#6e4129", dark: "#d9a27e", bgDark: "#171313" },
   { id: "indigo", label: "藍", reading: "あい", light: "#2a4a8c", dark: "#8da4e8", bgDark: "#11131c" },
   { id: "blue", label: "縹", reading: "はなだ", light: "#2f6a9e", dark: "#6fb0e6", bgDark: "#0c141c" },
