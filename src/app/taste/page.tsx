@@ -283,6 +283,7 @@ export default function TastePage() {
             <HubRow href="/prefs" icon="pen" label="わたしの好み" note={tr("自分で登録")} />
             <HubRow href="/rank" icon="rank" label="マイランキング" note={tr("2杯を比べて並べる")} />
             <HubRow href="/wheel" icon="wheel" label="フレーバーホイール" note={tr("味の言葉を覚える")} />
+            <HubRow href="/train" icon="train" label="舌のトレーニング" note={tr("家にあるもので練習")} />
           </nav>
         ),
       },
@@ -377,6 +378,7 @@ const ICONS: Record<string, ReactNode> = {
   star: <path d="m10 3 2.1 4.4 4.8.6-3.5 3.3.9 4.7L10 13.7 5.7 16l.9-4.7L3.1 8l4.8-.6z" />,
   bag: <path d="M5 6h10l-1 11H6z M7.5 6V4.5h5V6 M8 10.5c1.3-1.2 2.7-1.2 4 0" />,
   pen: <path d="M4 16l1-4 8-8 3 3-8 8zM11.5 5.5l3 3" />,
+  train: <path d="M6 3.5h8M7 3.5v5L4 15.5a1 1 0 0 0 .9 1.5h10.2a1 1 0 0 0 .9-1.5L13 8.5v-5M5.5 12h9" />,
 };
 
 /** 称号の画面の一覧の1行（アイコン・名前・数字・›） */

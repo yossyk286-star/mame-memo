@@ -9182,3 +9182,117 @@ input[type="range"]::-moz-range-thumb {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* --- 舌のトレーニング --- */
+.train-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.train-count {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.train-count strong {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+.train-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.train-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+.train-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.train-list > li {
+  border-bottom: 1px solid var(--line);
+}
+.train-item summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.train-item summary::-webkit-details-marker {
+  display: none;
+}
+.train-num {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.train-num.done {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.train-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.train-head strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.train-head .muted {
+  font-size: 12px;
+}
+.train-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 0 20px 40px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.train-body p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.train-body p .muted {
+  font-size: 12px;
+}
+.train-body ol {
+  margin: 0;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 4px;
+}
+.train-coffee {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+.train-body button {
+  align-self: flex-start;
+}
+.train-num.done svg {
+  animation: check-draw 0.2s ease-out both;
+}
