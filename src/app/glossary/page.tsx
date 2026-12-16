@@ -259,7 +259,7 @@ export default function GlossaryPage() {
                   <div className="fold-body">
                     <DrinkCup name={d.name} size={72} legend />
                     <p className="term-desc">{trv(d.description)}</p>
-                    <p className="muted" style={{ fontSize: 13, margin: 0 }}>
+                    <p className="muted" style={{ fontSize: 14, margin: 0 }}>
                       {tr("作り方：{0}", trv(d.recipe))}
                     </p>
                   </div>
@@ -293,7 +293,7 @@ export default function GlossaryPage() {
                         <button
                           type="button"
                           className="btn-ghost"
-                          style={{ height: 32, alignSelf: "flex-end", padding: "0 12px", fontSize: 13 }}
+                          style={{ height: 32, alignSelf: "flex-end", padding: "0 12px", fontSize: 14 }}
                           onClick={() => remove(t.term)}
                         >
                           {tr("辞典から外す")}

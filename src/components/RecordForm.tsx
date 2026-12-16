@@ -818,7 +818,7 @@ export default function RecordForm({
         </div>
         {mode === "かんたん" ? (
           <>
-            <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+            <p className="muted" style={{ margin: 0, fontSize: 14 }}>
               {tr("豆の名前と★だけで保存できます。味や淹れ方はあとから編集で足せます。")}
             </p>
             {!beanFilled && nameFields}

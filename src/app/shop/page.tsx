@@ -38,7 +38,7 @@ function ShopBody() {
         {shop && (
           <>
             <section className="highlight">
-              <p style={{ margin: 0, fontSize: 13, color: "var(--accent)", fontWeight: 600 }}>{tr("このお店でいちばんおいしかった豆")}</p>
+              <p style={{ margin: 0, fontSize: 14, color: "var(--accent)", fontWeight: 600 }}>{tr("このお店でいちばんおいしかった豆")}</p>
               <p className="highlight-main">{beanTitle(shop.best)}</p>
               <Stars n={shop.best.overall} />
             </section>

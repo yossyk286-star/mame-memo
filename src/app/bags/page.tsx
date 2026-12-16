@@ -115,7 +115,7 @@ function AddBag({ onAdded }: { onAdded: (b: Bag) => void }) {
           {tr("やめる")}
         </button>
       </div>
-      <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+      <p className="muted" style={{ margin: 0, fontSize: 14 }}>
         {tr("メニューを撮って調べた結果からも「家の豆に登録」で入れられます。")}
       </p>
     </form>
@@ -151,7 +151,7 @@ function BagCard({ bag: b, records, onChange, onDelete }: { bag: Bag; records: T
           </button>
         </span>
       </div>
-      <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+      <p className="muted" style={{ margin: 0, fontSize: 14 }}>
         {[
           trJoin([b.roast, b.process].filter((t) => t && t !== "不明")),
           b.shop,
@@ -222,7 +222,7 @@ function BagCard({ bag: b, records, onChange, onDelete }: { bag: Bag; records: T
           )}
         </p>
       )}
-      <p style={{ margin: 0, fontSize: 15 }}>
+      <p style={{ margin: 0, fontSize: 16 }}>
         {mine.length > 0 ? (
           <>
             {tr("{0}回記録・平均", mine.length)} <Stars n={Math.round(avg * 2) / 2} />

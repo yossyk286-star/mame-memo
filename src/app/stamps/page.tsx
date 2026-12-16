@@ -206,7 +206,7 @@ function Diary({ entries, total, popOf }: { entries: DiaryEntry[]; total: number
       </section>
       {years.map((y) => (
         <section key={y} className="card" style={{ gap: 4 }}>
-          <h2 style={{ fontSize: 15 }}>{tr("{0}年", y)}</h2>
+          <h2 style={{ fontSize: 16 }}>{tr("{0}年", y)}</h2>
           <ol className="diary">
             {entries.map((e, i) => (e.first.date.startsWith(y) ? <DiaryDay key={e.place} entry={e} nth={i + 1} pop={popOf(e.place)} /> : null))}
           </ol>
@@ -327,7 +327,7 @@ export default function StampsPage() {
             return (
               <section key={r.region} className="card" style={{ gap: 12 }}>
                 <div className="card-top">
-                  <h2 style={{ fontSize: 15 }}>{trv(r.region)}</h2>
+                  <h2 style={{ fontSize: 16 }}>{trv(r.region)}</h2>
                   <span className="muted">
                     {trv(done)} / {trv(r.countries.length)}
                   </span>
@@ -350,7 +350,7 @@ export default function StampsPage() {
           })}
         {view === "スタンプ帳" && others.size > 0 && (
           <section className="card" style={{ gap: 12 }}>
-            <h2 style={{ fontSize: 15 }}>{tr("そのほかの産地")}</h2>
+            <h2 style={{ fontSize: 16 }}>{tr("そのほかの産地")}</h2>
             <div className="stamp-grid">
               {[...others].map(([name, s]) => (
                 <StampCell key={name} name={name} stamp={s} open={opened === name} onToggle={() => toggle(name)} pop={popOf(name)} />

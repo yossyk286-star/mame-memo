@@ -97,11 +97,11 @@ export default function RankPage() {
         <h1>{tr("マイランキング")}</h1>
       </header>
       <main className="content" style={{ paddingBottom: 96 }}>
-        {records && records.length === 0 && <EmptyState title={tr("記録がまだありません")} />}
+        {records && records.length === 0 && <EmptyState title={tr("記録がまだありません")} actions={[{ href: "/new", label: tr("記録する") }]} />}
 
         {cur && other ? (
           <section className="card rank-duel" aria-live="polite">
-            <h2 style={{ fontSize: 17, margin: 0 }}>{tr("どっちがまた飲みたい？")}</h2>
+            <h2 style={{ fontSize: 18, margin: 0 }}>{tr("どっちがまた飲みたい？")}</h2>
             <div className="rank-pair">
               <Pick r={cur} label={beanTitle(cur)} onClick={() => answer(true)} />
               <span className="rank-vs" aria-hidden="true">
@@ -133,6 +133,11 @@ export default function RankPage() {
           )
         )}
 
+        {!ins && ranked.length > 1 && unranked.length === 0 && (
+          <EmptyState kind="done" title={tr("全部の杯が並びました")}>
+            {tr("新しく記録したら、また比べて入れられます。")}
+          </EmptyState>
+        )}
         {ranked.length > 0 && (
           <ol className="rank-list">
             {ranked.map((id, i) => {

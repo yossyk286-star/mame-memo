@@ -138,7 +138,7 @@ export default function FlavorWords({
       )}
       {answer && (
         <div className="words-result" aria-live="polite">
-          <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+          <p className="muted" style={{ margin: 0, fontSize: 14 }}>
             {tr("押すと「感じた味」に入ります")}
           </p>
           {answer.words.map((w) => {

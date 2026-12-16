@@ -51,7 +51,7 @@ function Picker({ records, exclude, onPick }: { records: TastingRecord[]; exclud
             <strong>{beanTitle(r)}</strong>
             <Stars n={r.overall} className="is-sm" />
           </div>
-          <span className="muted" style={{ fontSize: 13 }}>
+          <span className="muted" style={{ fontSize: 14 }}>
             {trJoin([r.roast, r.shop, r.date])}
           </span>
         </button>
@@ -94,7 +94,7 @@ function CompareBody() {
         )}
         {a && !b && (
           <>
-            <p style={{ margin: 0, padding: "0 4px", fontSize: 15 }}>{tr("「{0}」と比べる記録を選んでください。", beanTitle(a))}</p>
+            <p style={{ margin: 0, padding: "0 4px", fontSize: 16 }}>{tr("「{0}」と比べる記録を選んでください。", beanTitle(a))}</p>
             <Picker records={records ?? []} exclude={a.id} onPick={(id) => router.replace(`/compare?a=${a.id}&b=${id}`)} />
           </>
         )}
@@ -119,7 +119,7 @@ function CompareBody() {
                 series={pair.map((r) => ({ label: beanTitle(r), values: TASTE_AXES.map(([, get]) => get(r) ?? null) }))}
               />
               {pair.some((r) => TASTE_AXES.some(([, get]) => !get(r))) && (
-                <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+                <p className="muted" style={{ margin: 0, fontSize: 14 }}>
                   {tr("入れていない項目は中心にしています。記録を編集すると足せます。")}
                 </p>
               )}

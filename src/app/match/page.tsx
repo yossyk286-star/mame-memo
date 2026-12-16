@@ -184,11 +184,11 @@ function Send({ records }: { records: TastingRecord[] }) {
         />
         <RadarChart axes={AXES} series={[{ label: name || "わたし", values: card.t }]} showValues />
         {card.f.length > 0 && (
-          <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+          <p className="muted" style={{ margin: 0, fontSize: 14 }}>
             {tr("一緒に送る★4以上：{0}", card.f.map((f) => f[0]).join(tr("、")))}
           </p>
         )}
-        <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+        <p className="muted" style={{ margin: 0, fontSize: 14 }}>
           {tr("送るのは味の平均と、★の高かった{0}の名前だけです。メモ・お店・日付は送りません。", WORDS.drink)}
         </p>
       </section>

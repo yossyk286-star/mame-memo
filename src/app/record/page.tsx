@@ -239,7 +239,7 @@ function DetailBody() {
       </header>
       {r === null && (
         <main className="content" style={{ paddingTop: 16 }}>
-          <EmptyState title={tr("記録が見つかりませんでした")} mood="sad" actions={[{ href: "/", label: tr("記録の一覧へ") }]}>
+          <EmptyState kind="error" title={tr("記録が見つかりませんでした")} actions={[{ href: "/", label: tr("記録の一覧へ") }]}>
             {tr("消した記録か、別の端末で作った記録かもしれません。")}
           </EmptyState>
         </main>

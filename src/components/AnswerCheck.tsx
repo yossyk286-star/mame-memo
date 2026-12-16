@@ -79,7 +79,7 @@ export default function AnswerCheck({ r }: { r: TastingRecord }) {
         )}
         {menuWords.length > 0 && r.flavors.length > 0 && (
           <div className="check-words">
-            <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+            <p className="muted" style={{ margin: 0, fontSize: 14 }}>
               {tr("お店の説明にあった味")}
             </p>
             <div className="tags">

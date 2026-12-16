@@ -55,13 +55,13 @@ export default function GlossarySheet({ category, onClose }: { category: Glossar
         {(main.length ? main : all).map(row)}
         {main.length > 0 && rest.length > 0 && (
           <details className="sheet-more">
-            <summary className="muted" style={{ fontSize: 13, cursor: "pointer" }}>
+            <summary className="muted" style={{ fontSize: 14, cursor: "pointer" }}>
               {tr("ほかの言葉（{0}語）", rest.length)}
             </summary>
             {rest.map(row)}
           </details>
         )}
-        <Link href="/glossary" style={{ fontSize: 13 }}>
+        <Link href="/glossary" style={{ fontSize: 14 }}>
           {tr("辞典でほかの用語も見る ›")}
         </Link>
       </section>

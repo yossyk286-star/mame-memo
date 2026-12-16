@@ -37,7 +37,7 @@ export default function WheelPage() {
         <h1>{tr("フレーバーホイール")}</h1>
       </header>
       <main className="content" style={{ paddingBottom: 96 }}>
-        <p className="muted" style={{ fontSize: 13, margin: "0 0 8px" }}>
+        <p className="muted" style={{ fontSize: 14, margin: "0 0 8px" }}>
           {records && records.length > 0
             ? tr("記録で選んだ味が多い仲間ほど濃く出ます。仲間を押すと言葉と、よく出る豆が分かります")
             : tr("味の言葉を9つの仲間に分けた地図です。仲間を押すと言葉と、よく出る豆が分かります")}

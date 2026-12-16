@@ -487,7 +487,24 @@ export default function RecordsPage() {
               </Link>
             </section>
           ) : (
-            <p className="empty">{tr("当てはまる記録がありません。")}</p>
+            <EmptyState
+              kind="none"
+              title={tr("当てはまる記録がありません")}
+              actions={[
+                {
+                  label: tr("しぼり込みを外す"),
+                  onClick: () => {
+                    setRoast(null);
+                    setArea(null);
+                    setGoodOnly(false);
+                    setAgainOnly(false);
+                    setTag(null);
+                  },
+                },
+              ]}
+            >
+              {tr("条件を少しゆるめると見つかるかもしれません。")}
+            </EmptyState>
           ))}
         {view === "cal" && records && records.length > 0 && !filtering && sort === "default" ? (
           <RecordCalendar records={records} renderDay={renderDay} />

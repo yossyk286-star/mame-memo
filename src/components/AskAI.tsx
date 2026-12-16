@@ -125,7 +125,7 @@ export default function AskAI({
 
   return (
     <section className={`${bare ? "ask-ai ask-ai-bare" : "card ask-ai"}${busy ? " ai-glow" : ""}`}>
-      {!bare && <h2 style={{ fontSize: 17 }}>{tr("AI に聞く")}</h2>}
+      {!bare && <h2 style={{ fontSize: 18 }}>{tr("AI に聞く")}</h2>}
       {shown.map((h) => (
         <div key={h.at} className="ask-qa">
           <p className="ask-q">{trv(h.q)}</p>

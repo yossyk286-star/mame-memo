@@ -1,4 +1,6 @@
 import { trv } from "@/lib/i18n";
+import { useLoadPhase } from "@/lib/loadPhase";
+import LoadBar from "./LoadBar";
 /** AI の返事を待つあいだ、結果の形だけのカードをふわっと光らせて出す */
 export default function Skeleton({
   label,
@@ -16,10 +18,19 @@ export default function Skeleton({
   /** カードの中に置くときは枠なしで、文の行だけ */
   plain?: boolean;
 }) {
+  // 1秒未満は何も出さない。10秒を超えたら上に進み具合のバーを足す
+  const { phase, progress } = useLoadPhase();
+  if (phase === "wait")
+    return (
+      <span className="visually-hidden" role="status">
+        {trv(label)}
+      </span>
+    );
+  const bar = phase === "bar" ? <LoadBar label={label} progress={progress} /> : null;
   if (plain) {
     return (
       <div className="skel-wrap skel-plain" role="status" aria-live="polite">
-        <p className="skel-label">{trv(label)}</p>
+        {bar ?? <p className="skel-label">{trv(label)}</p>}
         {Array.from({ length: lines }, (_, j) => (
           <span key={j} className="skel" aria-hidden="true" style={{ width: j === lines - 1 ? "55%" : "100%" }} />
         ))}
@@ -28,7 +39,7 @@ export default function Skeleton({
   }
   return (
     <div className="skel-wrap" role="status" aria-live="polite">
-      <p className="skel-label">{trv(label)}</p>
+      {bar ?? <p className="skel-label">{trv(label)}</p>}
       {Array.from({ length: cards }, (_, i) => (
         <div key={i} className="card skel-card" aria-hidden="true" style={{ animationDelay: `${i * 0.12}s` }}>
           <div className="skel-head">

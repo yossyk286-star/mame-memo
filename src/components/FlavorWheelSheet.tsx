@@ -24,7 +24,7 @@ export default function FlavorWheelSheet({ value, onChange, onClose }: { value: 
             {tr("決定")}
           </button>
         </div>
-        <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+        <p className="muted" style={{ margin: 0, fontSize: 14 }}>
           {tr("近い仲間を押すと言葉と説明が出ます。感じた味を押して選びましょう")}
         </p>
         <FlavorWheel value={value} onChange={onChange} />

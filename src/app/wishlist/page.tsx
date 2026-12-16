@@ -90,7 +90,21 @@ export default function WishlistPage() {
             </EmptyState>
           </div>
         )}
-        {wishes && wishes.length > 0 && shown.length === 0 && <p className="empty">{tr("当てはまる豆がありません。")}</p>}
+        {wishes && wishes.length > 0 && shown.length === 0 && (
+          <EmptyState
+            kind="none"
+            title={tr("当てはまる豆がありません")}
+            actions={[
+              {
+                label: tr("しぼり込みを外す"),
+                onClick: () => {
+                  setRoast(null);
+                  setArea(null);
+                },
+              },
+            ]}
+          />
+        )}
         {groups.map(
           (g, gi) =>
             g.items.length > 0 && (
