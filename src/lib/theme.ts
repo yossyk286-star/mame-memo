@@ -9,6 +9,8 @@ export function isNight(d = new Date()) {
 }
 
 export const ACCENTS = [
+  // 改良版：モダン（今どきのアプリのような、無彩色の地にあざやかな藍紫を1色だけ）。いちばん上＝おすすめ
+  { id: "modern", label: "モダン", reading: "もだん", light: "#5046e6", dark: "#9d97ff", bgDark: "#0b0b0e" },
   { id: "coffee", label: "焦茶", reading: "こげちゃ", light: "#6e4129", dark: "#d9a27e", bgDark: "#171313" },
   { id: "indigo", label: "藍", reading: "あい", light: "#2a4a8c", dark: "#8da4e8", bgDark: "#11131c" },
   { id: "blue", label: "縹", reading: "はなだ", light: "#2f6a9e", dark: "#6fb0e6", bgDark: "#0c141c" },
@@ -24,10 +26,10 @@ export type AccentId = (typeof ACCENTS)[number]["id"];
 export type Theme = { appearance: Appearance; accent: AccentId; text?: "normal" | "large" };
 
 const KEY = "mame-memo:theme";
-export const DEFAULT_THEME: Theme = { appearance: "auto", accent: "coffee" };
+export const DEFAULT_THEME: Theme = { appearance: "auto", accent: "modern" };
 
 /** 画面の背景色（ステータスバーの色に使う）。globals.css の --bg と合わせる。ダークはテーマ色ごとの bgDark */
-const BG_LIGHT = "#f2f2f7";
+const BG_LIGHT = "#f5f5f7";
 
 export function loadTheme(): Theme {
   try {
@@ -63,4 +65,4 @@ export function applyTheme(theme: Theme) {
  * 画面が出る前に読む小さなスクリプト。React より先に色を決めて、白く光ったり色が切り替わって見えたりしないようにする。
  * layout.tsx の <head> に埋め込む
  */
-export const THEME_BOOT = `(function(){try{var t=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})||"{}");var r=document.documentElement;if(t.appearance==="light"||t.appearance==="dark")r.dataset.theme=t.appearance;if(t.appearance==="time"){var h=new Date().getHours();r.dataset.theme=h>=18||h<6?"dark":"light";}r.dataset.accent=t.accent||"indigo";if(t.text==="large")r.dataset.text="large";}catch(e){}})();`;
+export const THEME_BOOT = `(function(){try{var t=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})||"{}");var r=document.documentElement;if(t.appearance==="light"||t.appearance==="dark")r.dataset.theme=t.appearance;if(t.appearance==="time"){var h=new Date().getHours();r.dataset.theme=h>=18||h<6?"dark":"light";}r.dataset.accent=t.accent||"modern";if(t.text==="large")r.dataset.text="large";}catch(e){}})();`;
