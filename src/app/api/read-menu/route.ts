@@ -218,7 +218,7 @@ export async function POST(req: Request) {
             role: "user",
             content: [
               { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
-              { type: "text", text: "このコーヒー豆の袋（裏）やラベルから、焙煎日・標高・生産者・品種・精製・収穫年などのスペックを読み取ってください。" },
+              { type: "text", text: "このコーヒー豆の袋（裏）やラベルから、産地の国・お店の名前・焙煎日・標高・生産者・品種・精製・収穫年などのスペックを読み取ってください。" },
             ],
           },
         ],

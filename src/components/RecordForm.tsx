@@ -14,12 +14,12 @@ import { clearStash, saveStash } from "@/lib/recordDraft";
 import { METHODS, PROCESSES, ROASTS, type GlossaryCategory } from "@/lib/glossary";
 import { today } from "@/lib/lastScan";
 import { photosOf, shrinkPhotos } from "@/lib/photo";
-import { emptyRecipe, GRINDS, hasRecipe } from "@/lib/recipe";
+import { bestRecipe, emptyRecipe, GRINDS, hasRecipe } from "@/lib/recipe";
 import { PhotoAddButton, PhotoRow } from "./PhotoAdd";
 import type { Overall, Recipe, RecordDraft, Score, TastingRecord } from "@/lib/types";
 import { tr, trv } from "@/lib/i18n";
 import { askConfirm } from "@/components/ConfirmSheet";
-import { reducedMotion, useFeatures } from "@/lib/features";
+import { reducedMotion, saveFeatures, useFeatures } from "@/lib/features";
 import { photoDate } from "@/lib/exif";
 import { geoAllowed, here, nearbyShops, type LatLng } from "@/lib/geo";
 import { cleanTag, DATE_CHIPS, flavorChoices, priceChoices, tagsUsed, VOLUMES } from "@/lib/quickPick";
@@ -158,7 +158,13 @@ function NumberField({
 }
 
 /** 家で淹れたときの豆の量・お湯・温度・挽き目・時間 */
-function RecipeFields({ value, onChange }: { value: Recipe; onChange: (r: Recipe) => void }) {
+function RecipeFields({ value, onChange, best }: { value: Recipe; onChange: (r: Recipe) => void; best?: TastingRecord }) {
+  const { mill } = useFeatures();
+  const bestMill = best?.recipe?.mill ?? null;
+  // 「2.」のように打っている途中の文字
+  const [millText, setMillText] = useState<string | null>(null);
+  // ＋−は、まだ数字がなければ前においしかった目盛り（なければ20）から始める
+  const step = (d: number) => set("mill", value.mill == null ? (bestMill ?? 20) : Math.max(0, Math.round((value.mill + d) * 10) / 10));
   const set = <K extends keyof Recipe>(key: K, v: Recipe[K]) => onChange({ ...value, [key]: v });
   return (
     <div className="recipe-fields">
@@ -171,6 +177,43 @@ function RecipeFields({ value, onChange }: { value: Recipe; onChange: (r: Recipe
         <legend className="label">{tr("挽き目")}</legend>
         <SingleChips options={GRINDS} value={value.grind} onChange={(v) => set("grind", v)} />
       </fieldset>
+      <div className="field">
+        <label className="label" htmlFor="f-mill">
+          {mill ? tr("ミルの目盛り（{0}）", mill) : tr("ミルの目盛り")}
+        </label>
+        <div className="mill-row">
+          <button type="button" className="btn-secondary" aria-label={tr("目盛りを1へらす")} onClick={() => step(-1)}>
+            −
+          </button>
+          <input
+            id="f-mill"
+            className="input"
+            inputMode="decimal"
+            placeholder={tr("例：25")}
+            value={millText ?? value.mill ?? ""}
+            onChange={(e) => {
+              const t = e.target.value.normalize("NFKC").replace(/[^\d.]/g, "");
+              setMillText(t);
+              const n = Number(t);
+              set("mill", t && Number.isFinite(n) ? n : null);
+            }}
+            onBlur={() => setMillText(null)}
+          />
+          <button type="button" className="btn-secondary" aria-label={tr("目盛りを1ふやす")} onClick={() => step(1)}>
+            ＋
+          </button>
+        </div>
+        {best && bestMill !== null && <p className="muted past-note">{tr("この豆で{0}だった時は {1} でした", stars(best.overall), bestMill)}</p>}
+        {/* 目盛りの意味はミルごとに違うので、使うミルの名前を1回だけ聞く */}
+        {value.mill != null && !mill && (
+          <input
+            className="input"
+            aria-label={tr("ミルの名前")}
+            placeholder={tr("ミルの名前（例：C3）")}
+            onBlur={(e) => e.target.value.trim() && saveFeatures({ mill: e.target.value.trim() })}
+          />
+        )}
+      </div>
       <div className="field">
         <label className="label" htmlFor="f-time">
           {tr("抽出時間")}
@@ -371,6 +414,11 @@ export default function RecordForm({
   const flavorOptions = [...flavorBase, ...draft.flavors.filter((f) => !flavorBase.includes(f))];
   const prices = useMemo(() => priceChoices(past, draft.shop), [past, draft.shop]);
   const allTags = useMemo(() => tagsUsed(past), [past]);
+  // 同じ袋で、目盛りを残した中でいちばん良かった回
+  const bestMill = useMemo(
+    () => (draft.bagId ? bestRecipe(past.filter((r) => r.bagId === draft.bagId && r.id !== initial?.id && r.recipe?.mill != null)) : undefined),
+    [past, draft.bagId, initial?.id],
+  );
   const [newTag, setNewTag] = useState("");
   function addTag() {
     const t = cleanTag(newTag);
@@ -561,7 +609,7 @@ export default function RecordForm({
       {show("recipe") && (
         <details className="bean-details" open={draft.shop.trim() === "家" || hasRecipe(draft.recipe)}>
           <summary>{tr("家で淹れたレシピ（豆の量・お湯・挽き目）")}</summary>
-          <RecipeFields value={draft.recipe ?? emptyRecipe()} onChange={(r) => set("recipe", r)} />
+          <RecipeFields value={draft.recipe ?? emptyRecipe()} onChange={(r) => set("recipe", r)} best={bestMill} />
         </details>
       )}
       <div className="row" style={{ gap: 24 }}>
@@ -906,12 +954,7 @@ export default function RecordForm({
         )}
 
         <div className="save-bar">
-          <button
-            type="submit"
-            className={`btn-primary save-btn${done ? " is-done" : saving ? " is-pouring" : ""}`}
-            disabled={saving}
-            aria-live="polite"
-          >
+          <button type="submit" className={`btn-primary save-btn${done ? " is-done" : saving ? " is-pouring" : ""}`} disabled={saving} aria-live="polite">
             <span className="save-label">{done ? `✓ ${tr("保存しました")}` : saving ? tr("保存中…") : tr("保存する")}</span>
           </button>
         </div>

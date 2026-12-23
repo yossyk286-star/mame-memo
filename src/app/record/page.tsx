@@ -15,6 +15,7 @@ import { recordBlob } from "@/lib/recordShare";
 import { PhotoAddButton, PhotoRow } from "@/components/PhotoAdd";
 import { putRecord } from "@/lib/db";
 import { photosOf, shrinkPhotos } from "@/lib/photo";
+import NextFix from "@/components/NextFix";
 import { hasRecipe, recipeText } from "@/lib/recipe";
 import { mapsUrl } from "@/lib/shops";
 import { volumeName } from "@/lib/quickPick";
@@ -369,6 +370,7 @@ function DetailBody() {
           )}
 
           <DetailSection title={tr("淹れ方・飲み方")} en="BREWING" rows={brewRows} />
+          {hasRecipe(r.recipe) && <NextFix recipe={r.recipe} bagId={r.bagId} />}
           <DetailSection title={tr("豆のこと")} en="ABOUT" rows={beanRows} />
 
           {r.specs && r.specs.length > 0 && (
