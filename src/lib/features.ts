@@ -54,6 +54,8 @@ export type Features = {
   meter: boolean;
   /** 家で1回に使う豆の量（g） */
   pour: number;
+  /** 使っているミルの名前（目盛りの数字はミルごとに違うので、欄に出す） */
+  mill: string;
 };
 
 export const DEFAULT_FEATURES: Features = {
@@ -80,6 +82,7 @@ export const DEFAULT_FEATURES: Features = {
   tasteQuiz: true,
   meter: true,
   pour: 15,
+  mill: "",
 };
 
 const EVENT = "mame-memo:features";

@@ -14,8 +14,8 @@ import { beanTitle, stars } from "@/components/RecordCard";
 import { deleteWish, getBag, getWish, listBags, listRecords } from "@/lib/db";
 import { loadLastScan, markRecorded } from "@/lib/lastScan";
 import { beanToDraft, type ScannedBean } from "@/lib/menuScan";
-import { bestRecipe, recipeText } from "@/lib/recipe";
-import type { Bag, RecordDraft, TastingRecord } from "@/lib/types";
+import { bestRecipe, recipeFromQuery, recipeText } from "@/lib/recipe";
+import type { Bag, Recipe, RecordDraft, TastingRecord } from "@/lib/types";
 import { tr } from "@/lib/i18n";
 import BackLink from "@/components/BackLink";
 import { backTarget, popTo } from "@/lib/nav";
@@ -33,7 +33,7 @@ function fromLabel(from: string) {
 }
 
 /** 家の豆から記録する画面。豆の情報は登録したものを入れて、淹れ方と感想だけ書けばよいようにする */
-function BagRecord({ bag, count, best }: { bag: Bag; count: number; best?: TastingRecord }) {
+function BagRecord({ bag, count, best, brewed }: { bag: Bag; count: number; best?: TastingRecord; brewed: Recipe | null }) {
   const router = useRouter();
   return (
     <>
@@ -42,7 +42,12 @@ function BagRecord({ bag, count, best }: { bag: Bag; count: number; best?: Tasti
         <p className="term-desc" style={{ margin: 0 }}>
           {tr("{0}回目の記録です。淹れ方や豆の量を変えたら、レシピに残しておくと比べやすくなります。", count + 1)}
         </p>
-        {best?.recipe && (
+        {brewed && (
+          <p className="term-desc" style={{ margin: 0 }}>
+            {tr("いま淹れたレシピを入れています：{0}", recipeText(brewed))}
+          </p>
+        )}
+        {!brewed && best?.recipe && (
           <p className="term-desc" style={{ margin: 0 }}>
             {best.bagId === bag.id ? tr("この豆で") : tr("これまでで")}
             {tr("いちばん良かった回（{0}）のレシピを入れています：{1}", stars(best.overall), recipeText(best.recipe))}
@@ -59,7 +64,7 @@ function BagRecord({ bag, count, best }: { bag: Bag; count: number; best?: Tasti
           shop: "家",
           bagId: bag.id,
           method: best?.method ?? null,
-          recipe: best?.recipe,
+          recipe: brewed ?? best?.recipe,
         }}
         beanFilled
         onSaved={() => router.replace("/bags")}
@@ -175,7 +180,7 @@ function NewRecord() {
           </Link>
           <h1>{tr("家の豆を記録")}</h1>
         </header>
-        {bag && <BagRecord bag={bag.bag} count={bag.count} best={bag.best} />}
+        {bag && <BagRecord bag={bag.bag} count={bag.count} best={bag.best} brewed={recipeFromQuery(params)} />}
       </>
     );
   }

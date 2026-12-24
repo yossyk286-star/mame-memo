@@ -14,6 +14,8 @@ export interface Recipe {
   /** お湯の温度（℃） */
   tempC: number | null;
   grind: Grind | null;
+  /** ミルの目盛り。後から増やした項目なので古い記録にはない */
+  mill?: number | null;
   /** 抽出時間（例：2:30） */
   time: string;
 }
@@ -117,5 +119,11 @@ export interface Bag {
   low?: boolean;
   /** 自分で決めた残り（0〜1）と、決めたときの記録の数。そのあとの記録の分だけ減らしていく。後から増やした項目 */
   leftSet?: { ratio: number; count: number } | null;
+  /** 冷凍した日 YYYY-MM-DD。冷凍している間は焙煎からの日数を止める。後から増やした項目 */
+  frozenAt?: string | null;
+  /** これまでに冷凍していた日数の合計（冷凍から出したときに足す）。後から増やした項目 */
+  frozenDays?: number;
+  /** 飲み頃の日数（焙煎から何日目〜何日目）。自分で変えたときだけ。後から増やした項目 */
+  drink?: { from: number; to: number } | null;
   createdAt: number;
 }

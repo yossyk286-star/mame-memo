@@ -8364,3 +8364,217 @@ html:not([data-hand="left"]):has(.tabbar[data-mini]) .fab {
 html[lang="en"] .section-title[data-en]::before {
   display: none;
 }
+
+/* 家の豆：登録の2つのボタン */
+.bag-add {
+  display: grid;
+  gap: 10px;
+}
+
+/* 飲み頃を色で（待つ＝灰・今＝緑・そろそろ＝橙）。押すと日数を変えられる */
+.drink-time {
+  --phase: #2f7d4a;
+}
+.drink-time[data-phase="wait"] {
+  --phase: #62707e;
+}
+.drink-time[data-phase="soon"] {
+  --phase: #a35c00;
+}
+.drink-time > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.drink-time > summary::-webkit-details-marker {
+  display: none;
+}
+.drink-pill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--phase);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.drink-days {
+  font-size: 15px;
+}
+.drink-time .meter-change {
+  font-size: 13px;
+}
+.drink-bar {
+  position: relative;
+  flex: 1 0 100%;
+  height: 10px;
+  margin: 2px 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a9b4bf 0 var(--from), #4f9c69 var(--from) var(--to), #d9963a var(--to));
+}
+.drink-bar i {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 5px solid var(--phase);
+  border-radius: 50%;
+  background: #fff;
+}
+.drink-edit {
+  display: grid;
+  gap: 10px;
+  padding: 8px 0 6px;
+}
+.drink-edit p {
+  margin: 0;
+  font-size: 13px;
+}
+.day-step {
+  display: grid;
+  grid-template-columns: 1fr 48px auto 48px;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.day-step b {
+  min-width: 4.5em;
+  text-align: center;
+}
+.day-step .btn-secondary {
+  padding: 0;
+}
+
+/* 1杯いくら */
+.cup-cost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0;
+}
+.cup-cost strong {
+  font-size: 20px;
+}
+.cup-cost .muted {
+  font-size: 13px;
+}
+
+/* 何杯分かを選んで淹れる */
+.brew-box {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+.brew-box p {
+  margin: 0;
+  font-size: 13px;
+}
+.brew-box .brew-amount {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ミルの目盛り */
+.mill-row {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  gap: 8px;
+}
+.mill-row .input {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+.mill-row .btn-secondary {
+  padding: 0;
+}
+
+/* 次はここだけ変える */
+.next-fix {
+  gap: 10px;
+}
+.next-fix h2,
+.next-fix p {
+  margin: 0;
+}
+.next-fix-out {
+  display: grid;
+  gap: 4px;
+}
+.next-fix-out strong {
+  font-size: 21px;
+}
+.next-fix-out .muted {
+  font-size: 13px;
+}
+
+/* 淹れるタイマー */
+.brew {
+  gap: 12px;
+  text-align: center;
+}
+.brew h2,
+.brew p {
+  margin: 0;
+}
+.brew-tip {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+.brew-clock {
+  font-size: clamp(72px, 24vw, 104px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.brew-now {
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 800;
+}
+.brew-bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+.brew-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.brew-steps {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 17px;
+}
+.brew-steps span {
+  display: inline-block;
+  width: 3.4em;
+  font-variant-numeric: tabular-nums;
+}
+.brew-steps [data-state="done"] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.brew-steps [data-state="now"] {
+  font-weight: 800;
+}
+.brew-many {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}

@@ -89,6 +89,10 @@ export const GUIDE: GuideSection[] = [
         en: "Register beans you bought and just add your impressions each time you brew.",
       },
       {
+        ja: "何杯分かを選んで「タイマーで淹れる」を押すと、注ぐ量と時間の合図が出ます。飲み頃の帯を押すと、日数の変更や冷凍もできます。",
+        en: "Pick how many cups and tap “Brew with the timer” for pour cues. Tap the freshness bar to change the days or mark beans as frozen.",
+      },
+      {
         ja: "☆を付けた豆は気になるタブにたまります。飲んだら「＋ 記録に追加」で記録へ。",
         en: "Starred beans collect in Want. When you try one, tap “+ Add to log”.",
       },
