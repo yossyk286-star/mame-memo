@@ -10,10 +10,16 @@ import { useFeatures } from "@/lib/features";
 import { tr } from "@/lib/i18n";
 import { applyFix, bestRecipe, clock, emptyRecipe, forCups, isFix, parseTime, pourSteps, recipeFromQuery, recipeQuery, recipeText } from "@/lib/recipe";
 import type { Bag, Method, Recipe } from "@/lib/types";
+import { dropTimer, keepTimer, keptTimer } from "@/lib/timerKeep";
 import { useWakeLock } from "@/lib/useWakeLock";
 
 /** 決まった時間が残っていないときの、できあがりの目安（秒） */
 const USUAL_TIME: Partial<Record<Method, number>> = { ドリップ: 150, フレンチプレス: 240, エアロプレス: 120, サイフォン: 90, エスプレッソ: 30 };
+
+/** 淹れている途中のタイマー */
+const RUN_KEY = "mame-memo:brew-run";
+/** 目安の時間を過ぎてから（止めた時は止めてから）、続きを残しておく時間（ミリ秒） */
+const KEEP_AFTER = 10 * 60_000;
 
 type Plan = { bag: Bag; recipe: Recipe; method: Method; tip: string; many: boolean };
 
@@ -78,26 +84,54 @@ function Brew() {
   }, [at, running, steps.length]);
   useEffect(() => () => void audio.current?.close().catch(() => {}), []);
 
-  function start() {
+  // 途中でページが読み直されたら、続きから。過ぎた分の合図は鳴らさない
+  const runId = params.toString();
+  useEffect(() => {
+    if (!plan) return;
+    const run = keptTimer<{ startedAt: number | null; kept: number }>(RUN_KEY, runId);
+    if (!run) return;
+    const t = Date.now();
+    const past = run.kept + (run.startedAt === null ? 0 : (t - run.startedAt) / 1000);
+    said.current = steps.reduce((a, s, i) => (past >= s.at ? i : a), 0);
+    setKept(run.kept);
+    setNow(t);
+    setStartedAt(run.startedAt);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 開いた時の1回だけ
+  }, [plan, runId]);
+
+  function wakeAudio() {
     try {
       audio.current ??= new AudioContext();
       audio.current.resume().catch(() => {});
     } catch {}
+  }
+  // 続きから始めた時は、画面のどこかに触ったら音が出るようになる
+  useEffect(() => {
+    if (!running) return;
+    window.addEventListener("pointerup", wakeAudio, { once: true });
+    return () => window.removeEventListener("pointerup", wakeAudio);
+  }, [running]);
+  function start() {
+    wakeAudio();
     const t = Date.now();
     setNow(t);
     setStartedAt(t);
+    keepTimer(RUN_KEY, runId, t + Math.max(0, total - kept) * 1000 + KEEP_AFTER, { startedAt: t, kept });
   }
   function pause() {
     setKept(sec);
     setStartedAt(null);
+    keepTimer(RUN_KEY, runId, Date.now() + KEEP_AFTER, { startedAt: null, kept: sec });
   }
   function reset() {
+    dropTimer(RUN_KEY);
     said.current = 0;
     setKept(0);
     setStartedAt(null);
   }
   function finish() {
     if (!plan) return;
+    dropTimer(RUN_KEY);
     const recipe: Recipe = { ...plan.recipe, dose, water, time: began ? clock(sec) : plan.recipe.time };
     router.replace(`/new?bag=${plan.bag.id}&${recipeQuery(recipe)}`);
   }
